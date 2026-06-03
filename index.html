@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>專題成果展示</title>
+	<link rel="stylesheet" href="Assets/css/styles.css">
+</head>
+<body>
+	<div class="page-wrap">
+	<div class="container">
+			<header class="hero">
+			<h1 class="title"><img src="Assets/images/標題.png" alt="專題成果展示" /></h1>
+		</header>
+
+		<nav class="nav-pills">
+			<a href="index.html" class="active">專題簡介</a>
+			<a href="Pages/team.html">組員資料</a>
+			<a href="Pages/system01.html">系統展示</a>
+		</nav>
+
+		<main>
+			<section class="card hover-tabs">
+				<div class="tabs">
+					<div class="tab" data-id="origin">
+						<div class="tab-title">📘 專題緣起</div>
+					</div>
+					<div class="tab" data-id="features">
+						<div class="tab-title">🔎 專題特色</div>
+					</div>
+					<div class="tab" data-id="contrib">
+						<div class="tab-title">🏆 專題貢獻</div>
+					</div>
+				</div>
+
+				<div class="tab-contents">
+					<div class="tab-content" id="origin">
+						<div class="lead">
+						  <h4>專題緣起</h4>
+						  <p>在我們生活中，總有些話沒說出口、一些衝突無法釐清，甚至有些人再也見不到了。我們的畢業專題，正是想協助人們在這些「心理未完成事件」中，重新找到自我整合的契機。</p>
+						  <p>這個想法的靈感來自兩個影響我很深的作品。第一個是影集《Suits》中的經典場景：當角色 Louis 因為與好友 Harvey 爆發衝突而情緒混亂時，他的心理諮商師讓 Louis 將她視為 Harvey 本人，引導他說出埋藏心底的話，進而釐清自己的感受。那一刻不是「解決問題」，而是「釋放內在衝突」。</p>
+						  <p>另一個啟發來自遊戲《Final Fantasy VII Rebirth》。在最終章的古代種神殿中，每位主角都必須面對一扇代表自己心魔的門，重返過去創傷場景。那段劇情提醒我——過去不能改變，但我們可以選擇如何回應它。</p>
+						  <p>這讓我開始思考：如果有一個安全的空間，讓人們模擬面對曾經的創傷人物或情境，說出那些壓抑許久的話，是否就能促進心理上的釋放與重建？於是，我們決定設計一套 AI 對話系統，模擬心理諮商情境，引導使用者與心中「那個人」對話，完成一場只有自己能給予的療癒。</p>
+						  <h4>二、目標</h4>
+						  <ol>
+						    <li><strong>回應 AI 技術與數位孿生的進展：</strong>結合大型語言模型（LLM）與數位孿生技術，實現「完形治療」與「榮格心理學之人格面具」的數位化應用，打造具理論基礎的心理療癒新模式。</li>
+						    <li><strong>解決現有AI諮商平台的不足：</strong>突破現有 App 多以認知行為治療（CBT）為主的限制，解決深層情感與未竟事物難以被處理的痛點，填補心理照護市場的缺口。</li>
+						    <li><strong>建構個人專屬的心理數位孿生：</strong>透過分析使用者對話歷程與情緒日誌，生成利害關係人與人格面具的數位孿生，提供高度客製化的療癒陪伴。</li>
+						    <li><strong>提供角色切換模擬治療體驗：</strong>將「空椅法」轉化為日常可及的數位體驗，讓使用者透過角色切換與對話模擬，在沉浸式情境中進行深度自我探索。</li>
+						    <li><strong>幫助急迫性較低或有金錢壓力的使用者：</strong>為心理就醫門檻較高（如受限於成本考量者）或受潛在情緒困擾之族群，提供一個低門檻、無壓力的初步心理支持管道。</li>
+						    <li><strong>設計情緒儀錶板與心情日誌功能：</strong>參考芬蘭教育的「情緒調色區」概念，讓使用者標記、追蹤與反思每日情緒狀態，強化自我理解。</li>
+						  </ol>
+						</div>
+					</div>
+					<div class="tab-content" id="features">
+					  <div class="lead">
+					    <h4>（一）核心功能</h4>
+					    <p><strong>ReMiND 心理助手：</strong><br>此為入口功能，由 AI 以「動機式晤談」為基礎擔任心理輔導助手，透過對話引導使用者以開方式回答表達情緒，並收集與使用者的對話歷程，協助辨識「未竟事物」與潛在利害關係人。</p>
+					    <p><strong>數位孿生生成：</strong><br>根據與使用者的對話歷程、情緒日誌建立利害關係人、人格面具，保存於利害關係人通訊錄中。</p>
+					    <p><strong>利害關係人 Agent：</strong><br>模擬與特定事件相關的角色。例如：一位過去曾用言語傷害你的朋友、一個難以溝通的家人等。用於幫助使用者完成未竟事物之對話。</p>
+					    <p><strong>人格面具 Agent：</strong><br>專注於模擬使用者自身的不同面向。此概念源自榮格的「人格面具」（Persona），例如：「孩童時期的自己」，與它對話可回溯童年記憶，理解行為模式並給予當時的自己支持。</p>
+					    <p><strong>雙椅功能：</strong><br>此為空椅法中的雙椅技巧概念實作：使用者可在聊天室中切換不同角色，站在不同角度並搭配系統提示與自己對話，從而釐清內在衝突、深化自我覺察並整合內在不同面向的效果。</p>
+			
+					    <h4>（二）支援功能</h4>
+					    <p><strong>情緒日誌：</strong><br>參考美國職能治療師 Leah Kuypers 所提出的「情緒調節區」概念，以四種顏色代表不同情緒狀態，協助使用者進行情緒追蹤與記錄。</p>
+					    <p><strong>對話分析：</strong><br>分析使用者的對話，判斷是否有特定利害關係人或特定事件被提及，並自動判斷是否啟動利害關係人生成 Agent 或引導使用者與利害關係人進行對話。</p>
+					    <p><strong>角色自定義：</strong><br>使用者可輸入自我描述、關鍵回憶或利害關係人的相關資訊與語言特徵，來自定義數位孿生。</p>
+					    <p><strong>利害關係人通訊錄：</strong><br>包含利害關係人與使用者之人格面具，使用者可以選擇對應的利害關係人進入聊天室。</p>
+					    <p><strong>憂鬱量表與診所轉介：</strong><br>本系統會根據使用者填答問卷結果將高風險族群轉介至使用者所在地的附近診所。</p>
+					  </div>
+					</div>
+					<div class="tab-content" id="contrib">
+						<h4>對學術界</h4>
+						<p class="lead">本專題提供一個將 RAG（檢索增強生成）與數位孿生結合的實作範例，可作為生成式對話在心理健康應用上的研究平台。收集之情緒日誌、對話分析與系統回饋，可供後續研究驗證模型效果、對話策略與風險偵測方法。</p>
+
+						<h4>對實務界</h4>
+						<p class="lead">在實務面，Re:MiND 可作為輔導與校園心理健康的輔助工具，協助擴大初期篩檢、提供自助式練習與減低輔導人力負擔；並透過預警與轉介功能，讓校園輔導資源能更有效地聚焦高風險個案。</p>
+					</div>
+				</div>
+			</section>
+			<script>
+			// hover + click tabs: hover shows content; click activates content (desktop hover shows, touch uses click)
+			(function(){
+				const tabs = document.querySelectorAll('.hover-tabs .tab');
+				const contents = document.querySelectorAll('.hover-tabs .tab-content');
+				function clearActive(){
+					tabs.forEach(t=>t.classList.remove('show','active'));
+					contents.forEach(c=>c.classList.remove('active'));
+				}
+				function activate(id){
+					clearActive();
+					document.querySelector('.hover-tabs .tab[data-id="'+id+'"]')?.classList.add('active');
+					document.getElementById(id)?.classList.add('active');
+				}
+				// hover behavior (desktop)
+				tabs.forEach(tab=>{
+					tab.addEventListener('mouseenter', ()=>{
+						const id = tab.dataset.id; activate(id);
+					});
+					const title = tab.querySelector('.tab-title');
+					// click for touch devices
+					title.addEventListener('click', ()=>{
+						const id = tab.dataset.id; activate(id);
+					});
+				});
+				// initial: show first
+				if(tabs.length) activate(tabs[0].dataset.id);
+			})();
+			</script>
+		</main>
+
+		<footer class="site-footer">
+			<small>© 2025 專題成果展示 | 製作團隊</small>
+		</footer>
+	</div>
+	</div>
+</body>
+</html>

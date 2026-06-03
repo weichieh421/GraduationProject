@@ -1,0 +1,198 @@
+:root{
+	--accent-1:#7a57ff;
+	--accent-2:#6b82ff;
+	--accent-3:#5b3fc6;
+	--text:#2b2b2b;
+	--muted:#6c6f86;
+	--card-bg:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family: 'Noto Sans TC','Microsoft JhengHei',Segoe UI, Roboto, Arial, sans-serif;margin:0;color:var(--text);-webkit-font-smoothing:antialiased;
+	/* 主要背景：僅使用圖片（圖片放在 images/） */
+	background-image: url('../images/背景.png');
+	/* 全版顯示背景圖片（cover） */
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: cover;
+	background-attachment: fixed;
+}
+
+.page-wrap{padding:40px 20px}
+.container{max-width:1100px;margin:0 auto}
+
+/* 首頁簡介左右欄佈局 */
+.intro-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+.intro-grid .left-col .card{margin-bottom:20px}
+.intro-grid .right-col .card{margin-bottom:20px}
+@media (max-width:1000px){
+	.intro-grid{grid-template-columns:1fr;}
+}
+
+/* Hover-tabs: 三個水平大標，滑鼠停留或點擊會顯示對應內容 */
+.hover-tabs .tabs{display:flex;gap:18px;align-items:stretch}
+.hover-tabs .tab{flex:1;position:relative}
+.hover-tabs .tab-title{background:rgba(255,255,255,0.95);padding:22px 18px;border-radius:12px;text-align:center;font-weight:800;color:var(--accent-3);cursor:pointer;border:1px solid rgba(10,10,30,0.06);display:flex;align-items:center;justify-content:center;min-height:120px}
+.hover-tabs .tab:hover .tab-title{background:var(--accent-2);color:#fff}
+
+/* 把內容面板放在卡片內（標題列下方），並在 .tab-content.active 顯示 */
+.hover-tabs .tab-contents{margin-top:18px}
+.hover-tabs .tab-content{display:none;background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(11,10,26,0.06)}
+.hover-tabs .tab-content.active{display:block}
+.hover-tabs .tab-content .lead{margin:0}
+@media (max-width:900px){
+	.hover-tabs .tabs{flex-direction:column}
+	.hover-tabs .tab-title{min-height:64px}
+	.hover-tabs .tab-content{display:none;margin-top:12px}
+	.hover-tabs .tab-content.active{display:block}
+}
+
+/* Hero / header */
+.hero{
+	background:var(--card-bg);
+	border-radius:12px;
+	padding:28px 24px;text-align:center;margin-bottom:18px;box-shadow:0 10px 30px rgba(11,10,26,0.15)
+}
+.hero .title{font-size:28px;color:var(--accent-3);margin:0 0 6px}
+.hero .subtitle{color:var(--muted);margin:0;font-size:14px}
+
+/* 圖片標題樣式：置中且響應式，避免過大 */
+.title img{display:block;margin:6px auto 0;max-width:360px;width:80%;height:auto}
+
+/* nav pill */
+.nav-pills{display:flex;gap:14px;justify-content:center;margin:18px 0}
+.nav-pills a{background:rgba(255,255,255,0.9);padding:10px 18px;border-radius:8px;color:var(--accent-3);text-decoration:none;box-shadow:0 6px 18px rgba(10,10,30,0.08)}
+.nav-pills a.active{background:linear-gradient(90deg,var(--accent-2),var(--accent-1));color:#fff}
+
+/* 白色卡片區塊 */
+.card{background:var(--card-bg);border-radius:12px;padding:26px;box-shadow:0 10px 30px rgba(11,10,26,0.06);margin-bottom:26px;overflow:visible}
+.card h2{margin-top:0;color:var(--accent-3);display:flex;align-items:center;gap:10px}
+.section-underline{height:2px;background:linear-gradient(90deg,var(--accent-2),var(--accent-1));width:100%;margin:12px 0 18px;border-radius:2px}
+
+.lead{color:var(--muted);line-height:1.8}
+
+/* Team grid */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.member-card{background:var(--card-bg);border-radius:18px;padding:48px 36px 36px;text-align:center;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-shadow:0 18px 40px rgba(11,10,26,0.08);border:1px solid rgba(0,0,0,0.06)}
+.avatar{width:150px;height:150px;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 10px 28px rgba(11,10,26,0.08);margin-top:0;background:radial-gradient(circle at 30% 20%,var(--accent-2),var(--accent-1));display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.avatar img{width:120px;height:120px;object-fit:cover;border-radius:50%}
+.member-name{font-weight:700;margin:18px 0 8px;font-size:20px;color:var(--accent-3)}
+.member-role{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.badge{background:rgba(255,255,255,0.92);padding:8px 12px;border-radius:18px;font-size:13px;color:var(--accent-3);box-shadow:0 6px 18px rgba(11,10,26,0.06)}
+.member-desc{color:var(--text);font-size:15px;line-height:1.9;max-width:78%;margin:12px auto 0;text-align:center}
+
+/* System gallery */
+.system-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.screenshot-card{background:#fff;border-radius:14px;padding:22px;border:1px solid #eef0fb;min-height:360px;display:flex;align-items:center;justify-content:center}
+.screenshot-card img{width:100%;height:auto;border-radius:0;display:block}
+
+/* Flippable small card */
+.flippable{position:relative;perspective:900px;padding:0;border-radius:10px;overflow:visible}
+.flippable .flip-inner{transition:transform 700ms cubic-bezier(.2,.9,.3,1);transform-style:preserve-3d;position:relative;width:100%;box-sizing:border-box}
+.flippable .flip-front,.flippable .flip-back{backface-visibility:hidden;border-radius:10px}
+.flippable .flip-front{background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:20px;width:100%;box-sizing:border-box}
+.flippable .flip-back{width:100%}
+.flippable .flip-front img{border-radius:50%}
+.flippable .flip-front .member-desc{width:86%;margin:12px auto 0;text-align:center}
+/* Back uses the same blue card background so the back appears as the same card (no white inner panel) */
+.flippable .flip-back{
+	position: absolute;
+	inset: 0; /* 讓背面填滿整個卡片範圍 */
+	transform: rotateY(180deg);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	pointer-events: auto;
+	border-radius: 18px;
+	padding: 20px;
+	/* 改為白底黑字，與其他卡片一致 */
+	background: var(--card-bg);
+	color: var(--text);
+	box-sizing: border-box;
+	overflow: visible; /* 不要出現內部捲軸 */
+}
+.flippable .flip-back h4{margin:6px 0 12px;color:var(--text);font-size:18px}
+.flippable .flip-back p{margin:0;color:var(--text);font-size:15px;line-height:1.8;text-align:left;word-break:break-word}
+.flippable .btn-close{margin-top:12px;background:var(--accent-2);color:#fff;padding:6px 10px;border-radius:8px;border:none;cursor:pointer}
+.flippable.flipped .flip-inner{transform:rotateY(180deg)}
+
+.site-footer{color:#fff;text-align:center;padding:18px 0;margin-top:10px}
+
+/* back-panel: white inset card inside the flip-back (centered) */
+.flippable .flip-back .back-panel{
+	background: transparent; /* 內容直接在藍色背板上呈現，不再套白色內框 */
+	border-radius: 6px;
+	padding: 0 0 0 0; /* 讓內容可以使用整個背面寬度 */
+	box-shadow: none;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	min-height: 0;
+	overflow: hidden; /* 內容內使用滾動，不讓外層出現滾軸 */
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+}
+.flippable .flip-back .back-panel h4{display:block;font-size:16px;margin:0 0 10px;color:var(--text)}
+.flippable .flip-back .back-panel p{margin:0;color:var(--text);font-size:15px;line-height:1.8;white-space:normal;word-break:break-word}
+
+/* responsive */
+@media (max-width:1000px){.team-grid{grid-template-columns:repeat(2,1fr)}.system-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.team-grid{grid-template-columns:1fr}.system-grid{grid-template-columns:1fr}.hero .title{font-size:20px}.nav-pills{flex-wrap:wrap;padding:8px}}
+
+/* Carousel styles for system展示 */
+.carousel{position:relative}
+.carousel-viewport{overflow:hidden;padding:12px 0}
+.carousel-viewport{overflow-x:hidden;overflow-y:visible;padding:12px 0}
+.carousel-track{display:flex;transition:transform 450ms cubic-bezier(.22,.9,.34,1);width:100%;will-change:transform}
+.carousel .slide{flex:0 0 100%;padding:12px;box-sizing:border-box}
+.carousel .slide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.carousel .slide .screenshot-card{min-height:320px}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,0.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(11,10,26,0.12);z-index:60}
+.carousel-arrow.left{left:-24px}
+.carousel-arrow.right{right:-24px}
+.carousel-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.carousel-dots .dot{width:12px;height:12px;border-radius:50%;background:#e6e6e6;cursor:pointer}
+.carousel-dots .dot.active{background:var(--accent-3)}
+
+@media (max-width:900px){.carousel .slide-grid{grid-template-columns:repeat(2,1fr)}.carousel .screenshot-card{min-height:260px}}
+@media (max-width:480px){.carousel .slide-grid{grid-template-columns:1fr}.carousel-arrow{width:38px;height:38px}}
+
+/* 強制：完整顯示原始截圖，不裁切或套用圖片圓角 */
+.screenshot-card{ overflow: visible !important; }
+.screenshot-card img{ display:block; margin:0 auto; width:100% !important; max-width:100%; height:auto !important; border-radius:0 !important; }
+.carousel-viewport{ overflow-x: hidden !important; overflow-y: visible; }
+
+/* 當心得過長時顯示可滾動區塊，並套用自訂滾輪樣式（圓角灰色滑桿） */
+.flippable .flip-back .back-panel .collapsible{
+	/* 使用 flex 讓內容區填滿背面剩餘空間並於內部顯示滾軸 */
+	display: block;
+	flex: 1 1 auto;
+	min-height: 0; /* 允許在 flex 容器中正確產生滾動 */
+	overflow-y: auto;
+	padding-right: 8px; /* 為滾軸保留空間，避免遮蓋文字 */
+	-webkit-overflow-scrolling: touch;
+}
+
+/* WebKit / Blink 自訂滾輪 */
+.flippable .flip-back .back-panel .collapsible::-webkit-scrollbar{
+	width:14px;
+}
+.flippable .flip-back .back-panel p.collapsible::-webkit-scrollbar-track{
+	background: transparent;
+}
+.flippable .flip-back .back-panel .collapsible::-webkit-scrollbar-thumb{
+	background: #9b9b9b; /* 灰色滑塊 */
+	border-radius: 10px;
+	border: 4px solid rgba(0,0,0,0); /* 產生內縮效果，讓滑塊看起來細長 */
+	background-clip: padding-box;
+	min-height: 48px; /* 強制最小高度，避免滑塊過短 */
+}
+
+/* Firefox 滾輪設定 */
+.flippable .flip-back .back-panel .collapsible{
+	scrollbar-width: thin;
+	scrollbar-color: #9b9b9b transparent;
+}
+

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>系統展示 01</title>
+  <link rel="stylesheet" href="../Assets/css/styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+  <div class="container">
+      <header class="hero">
+      <h1 class="title"><img src="../Assets/images/標題.png" alt="系統展示" /></h1>
+    </header>
+
+    <nav class="nav-pills">
+      <a href="../index.html">專題簡介</a>
+      <a href="team.html">組員資料</a>
+      <a href="system01.html" class="active">系統展示</a>
+    </nav>
+
+    <main>
+      <section class="card">
+        <h2>系統展示</h2>
+        <div class="section-underline"></div>
+
+        <div class="carousel" aria-label="系統展示輪播">
+          <button class="carousel-arrow left" aria-label="上一張">‹</button>
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <!-- Slide 1: 系統 01 -->
+              <div class="slide">
+                <div class="slide-grid">
+                  <div class="screenshot-card">
+                    <h4>主畫面（Dashboard）</h4>
+                    <img src="../Assets/images/首頁.png" alt="首頁 截圖">
+                  </div>
+                  <div class="screenshot-card">
+                    <h4>初診評估</h4>
+                    <img src="../Assets/images/初診評估.png" alt="初診評估 截圖">
+                  </div>
+                  <div class="screenshot-card">
+                    <h4>心理助手聊天室側邊欄</h4>
+                    <img src="../Assets/images/側邊攔.png" alt="側邊欄 截圖">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: 系統 02 -->
+              <div class="slide">
+                <div class="slide-grid">
+                  <div class="screenshot-card">
+                    <h4>利害關係人列表</h4>
+                    <img src="../Assets/images/利害關係人列表.png" alt="利害關係人列表 截圖">
+                  </div>
+                  <div class="screenshot-card">
+                    <h4>利害關係人聊天室</h4>
+                    <img src="../Assets/images/利害關係人聊天室.png" alt="利害關係人聊天室 截圖">
+                  </div>
+                  <div class="screenshot-card">
+                    <h4>心理助手聊天室</h4>
+                    <img src="../Assets/images/心理助手聊天室.png" alt="心理助手聊天室 截圖">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: 系統 03 -->
+              <div class="slide">
+                <div class="slide-grid">
+                  <div class="screenshot-card">
+                    <h4>儀表板</h4>
+                    <img src="../Assets/images/儀錶板.png" alt="儀表板 截圖">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <button class="carousel-arrow right" aria-label="下一張">›</button>
+
+          <div class="carousel-dots" role="tablist" aria-label="輪播分頁">
+            <div class="dot active" data-index="0" role="tab" aria-selected="true" aria-controls="slide-0"></div>
+            <div class="dot" data-index="1" role="tab" aria-selected="false" aria-controls="slide-1"></div>
+            <div class="dot" data-index="2" role="tab" aria-selected="false" aria-controls="slide-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© 2025 專題成果展示</small>
+    </footer>
+  </div>
+  </div>
+  <script>
+    (function(){
+      const track = document.querySelector('.carousel-track');
+      const slides = Array.from(track.children);
+      const prev = document.querySelector('.carousel-arrow.left');
+      const next = document.querySelector('.carousel-arrow.right');
+      const dots = Array.from(document.querySelectorAll('.carousel-dots .dot'));
+      let index = 0;
+
+      function update(){
+        const w = window.__carouselSlideWidth || track.parentElement.getBoundingClientRect().width;
+        track.style.transform = `translateX(${ -index * w }px)`;
+        dots.forEach((d,i)=>{
+          d.classList.toggle('active', i===index);
+          d.setAttribute('aria-selected', i===index?'true':'false');
+        });
+      }
+
+      prev.addEventListener('click', ()=>{
+        index = Math.max(0, index-1);
+        update();
+      });
+      next.addEventListener('click', ()=>{
+        index = Math.min(slides.length-1, index+1);
+        update();
+      });
+
+      dots.forEach(d=>d.addEventListener('click', (e)=>{
+        const i = Number(d.getAttribute('data-index'));
+        index = i; update();
+      }));
+
+      // handle resize to keep slide aligned
+      window.addEventListener('resize', ()=> requestAnimationFrame(update));
+
+      // optional: keyboard
+      window.addEventListener('keydown', (e)=>{
+        if(e.key==='ArrowLeft'){ index = Math.max(0,index-1); update(); }
+        if(e.key==='ArrowRight'){ index = Math.min(slides.length-1,index+1); update(); }
+      });
+
+      // initial setup: ensure slides width = viewport width
+      function setSlideWidths(){
+        const viewport = document.querySelector('.carousel-viewport');
+        const vw = Math.floor(viewport.getBoundingClientRect().width);
+        // make each slide exactly the viewport width
+        slides.forEach(sl=>{
+          sl.style.minWidth = vw + 'px';
+          sl.style.flex = '0 0 ' + vw + 'px';
+          sl.style.boxSizing = 'border-box';
+        });
+        // ensure track width covers all slides
+        track.style.width = (vw * slides.length) + 'px';
+        // expose computed slide width for update() to use
+        window.__carouselSlideWidth = vw;
+        update();
+      }
+
+      // Recalculate after images load (in case images affect layout)
+      const imgs = Array.from(document.querySelectorAll('.carousel img'));
+      let imgsToLoad = imgs.length;
+      if(imgsToLoad===0){ setSlideWidths(); }
+      else{
+        imgs.forEach(img=>{
+          if(img.complete){ imgsToLoad--; }
+          else img.addEventListener('load', ()=>{ imgsToLoad--; if(imgsToLoad===0) setSlideWidths(); });
+        });
+        // also call on next frame to be safe
+        requestAnimationFrame(()=> setSlideWidths());
+      }
+      window.addEventListener('resize', ()=> requestAnimationFrame(setSlideWidths));
+    })();
+  </script>
+  
+  <script>
+    // Convert screenshot cards into flippable cards with back descriptions
+    (function(){
+      const descMap = {
+        '主畫面（Dashboard）':'<strong>情緒指數圓餅圖：</strong><br>視覺化呈現情緒狀態<br><br><strong>當前情緒狀態選擇：</strong><br>提供四色情緒狀態分類供使用者根據當前情緒作選擇<br><br><strong>四色情緒調節區設計：</strong><br>參考美國職能治療師 Leah Kuypers 提出的「情緒調節區」概念，以四種顏色代表不同情緒狀態<br>藍色：傷心、疲倦、失落等<br>綠色：平靜、開心、舒適等<br>黃色：焦慮、緊張、沮喪等<br>紅色：生氣、害怕、恐慌等<br><br><strong>心情日誌：</strong><br>幫助使用者紀錄、抒發情緒，並作為數位孿生模擬的資料來源之一',
+        '初診評估':'<ul><li>進行心理狀態初診評估問卷</li><li>了解用戶當前情緒困擾</li><li>收集基本心理健康指標</li><li>建立用戶個人化心理檔案</li></ul>',
+        '心理助手聊天室側邊欄':'<ul><li>新增聊天室功能</li><li>查詢功能</li><li>對話歷程自動記錄與分類</li><li>自動摘要關鍵主題</li></ul>',
+        '利害關係人列表':'<strong>自動建立關係人：</strong><br>系統透過諮商紀錄自動新增數位分身，模擬如家人、朋友、同事等角色<ul><li>已解鎖：資訊蒐集足夠時可直接進入聊天</li><li>未解鎖：資訊不足時需使用者自行補足才解鎖</li></ul><br><strong>自行新增關係人：</strong><br>使用者可自行新增想模擬的對象，並支援角色資料編輯與刪除',
+        '利害關係人聊天室':'與數位分身進行模擬對話<br>AI 模擬特定人物回應風格<br><strong>角色切換功能：</strong><br>參考完形治療 - 空椅法中的雙椅技巧概念，使用者可以在聊天室中切換不同角色，站在不同角度並搭配系統提示與自己對話，從而達到釐清內在衝突、深化自我覺察並整合內在不同面向的效果。',
+        '儀表板':'<strong>情緒狀態一覽：</strong><br>將個人情緒狀態以視覺化呈現<br><br><strong>可選擇圖表類型、區間：</strong><br>日/週/月/年/自定義<br><br><strong>生活近況關鍵字：</strong><br>從諮商對話紀錄中提取常用關鍵字，並以文字雲分析',
+        '側邊欄':'系統操作的快速導覽區塊，包含各項功能入口與設定選項，便於跳轉與使用。',
+        '示意畫面':'介面元件與視覺設計示意，展示按鈕、卡片、色彩與排版風格。'
+      };
+
+      document.querySelectorAll('.screenshot-card').forEach(card=>{
+        if(card.querySelector('.flip-inner')) return;
+
+        const hEl = card.querySelector('h4');
+        const imgEl = card.querySelector('img');
+        const titleText = (hEl && hEl.textContent.trim()) || (imgEl && imgEl.alt) || '畫面說明';
+        const descText = (imgEl && imgEl.getAttribute('data-desc')) || descMap[titleText] || '此為系統畫面示意，點選可查看說明。';
+
+        const inner = document.createElement('div'); inner.className = 'flip-inner';
+        const front = document.createElement('div'); front.className = 'flip-front';
+        const back = document.createElement('div'); back.className = 'flip-back';
+
+        if(hEl) front.appendChild(hEl.cloneNode(true));
+        if(imgEl) front.appendChild(imgEl.cloneNode(true));
+        if(hEl) hEl.remove();
+        if(imgEl) imgEl.remove();
+
+        const bTitle = document.createElement('h4'); bTitle.textContent = titleText;
+        const bPara = document.createElement('p'); bPara.innerHTML = descText;
+        back.appendChild(bTitle); back.appendChild(bPara);
+
+        inner.appendChild(front); inner.appendChild(back);
+        card.insertBefore(inner, card.firstChild);
+
+        // mark card as flippable (CSS relies on this)
+        card.classList.add('flippable');
+
+        // only clicking the image in front toggles flip; clicking back face flips back
+        const frontImg = front.querySelector('img');
+        if(frontImg){
+          frontImg.style.cursor = 'pointer';
+          frontImg.addEventListener('click', (e)=>{ e.stopPropagation(); card.classList.toggle('flipped'); });
+        }
+        back.style.cursor = 'pointer';
+        back.addEventListener('click', (e)=>{ e.stopPropagation(); card.classList.remove('flipped'); });
+      });
+    })();
+  </script>
+</body>
+</html>

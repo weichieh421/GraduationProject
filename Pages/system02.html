@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>系統展示 02</title>
+  <link rel="stylesheet" href="../Assets/css/styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+  <div class="container">
+    <header class="hero">
+      <h1 class="title"><img src="../Assets/images/標題.png" alt="系統展示" /></h1>
+      <p class="subtitle">系統 02 — 功能示意</p>
+    </header>
+
+    <nav class="nav-pills">
+      <a href="../index.html">專題簡介</a>
+      <a href="team.html">組員資料</a>
+      <a href="system02.html" class="active">系統展示</a>
+    </nav>
+
+    <main>
+      <section class="card">
+        <h2>系統 02</h2>
+        <div class="section-underline"></div>
+        <p class="lead">展示系統功能說明與截圖。</p>
+
+        <div class="system-grid">
+          <div class="screenshot-card">
+            <h4>儀錶板</h4>
+            <img src="../Assets/images/儀錶板.png" alt="儀錶板 截圖">
+          </div>
+          <div class="screenshot-card">
+            <h4>利害關係人列表</h4>
+            <img src="../Assets/images/利害關係人列表.png" alt="利害關係人列表 截圖">
+          </div>
+          <div class="screenshot-card">
+            <h4>聊天室</h4>
+            <img src="../Assets/images/利害關係人聊天室.png" alt="利害關係人聊天室 截圖">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>© 2025 專題成果展示</small>
+    </footer>
+  </div>
+  </div>
+  <script>
+    (function(){
+      const descMap = {
+        '主畫面（Dashboard）':'系統主畫面，包含智慧摘要、快速導覽與即時提醒，讓使用者一進入就能掌握心理狀態與必要行動。',
+        '初診評估':'進行心理狀態初診評估問卷<br><ul><li>了解用戶當前情緒困擾</li><li>收集基本心理健康指標</li></ul><br>建立用戶個人化心理檔案',
+        '心理助手聊天室':'AI 諮詢對話功能<br>數位分身模擬判斷',
+        '心理助手聊天室側邊欄':'新增聊天室功能<br><ul><li>查詢功能</li><li>對話歷程自動記錄與分類</li><li>自動摘要關鍵主題</li></ul>',
+        '利害關係人列表':'<strong>自動建立關係人：</strong><br>系統透過諮商紀錄自動新增數位分身，模擬如家人、朋友、同事等角色<ul><li>已解鎖：資訊蒐集足夠時可直接進入聊天</li><li>未解鎖：資訊不足時需使用者自行補足才解鎖</li></ul><br><strong>自行新增關係人：</strong><br>使用者可自行新增想模擬的對象，並支援角色資料編輯與刪除',
+        '利害關係人聊天室':'與數位分身進行模擬對話<br>AI 模擬特定人物回應風格<br><strong>角色切換功能：</strong><br>參考完形治療 - 空椅法中的雙椅技巧概念，使用者可以在聊天室中切換不同角色，站在不同角度並搭配系統提示與自己對話，從而達到釐清內在衝突、深化自我覺察並整合內在不同面向的效果。',
+        '儀表板':'<strong>情緒狀態一覽：</strong><br>將個人情緒狀態以視覺化呈現<br><br><strong>可選擇圖表類型、區間：</strong><br>日/週/月/年/自定義<br><br><strong>生活近況關鍵字：</strong><br>從諮商對話紀錄中提取常用關鍵字，並以文字雲分析',
+        '側邊欄':'系統操作的快速導覽區塊，包含各項功能入口與設定選項，便於跳轉與使用。',
+        '示意畫面':'介面元件與視覺設計示意，展示按鈕、卡片、色彩與排版風格。'
+      };
+
+      document.querySelectorAll('.screenshot-card').forEach(card=>{
+        if(card.querySelector('.flip-inner')) return;
+        const hEl = card.querySelector('h4');
+        const imgEl = card.querySelector('img');
+        const titleText = (hEl && hEl.textContent.trim()) || (imgEl && imgEl.alt) || '畫面說明';
+        const descText = (imgEl && imgEl.getAttribute('data-desc')) || descMap[titleText] || '此為系統畫面示意，點選可查看說明。';
+
+        const inner = document.createElement('div'); inner.className = 'flip-inner';
+        const front = document.createElement('div'); front.className = 'flip-front';
+        const back = document.createElement('div'); back.className = 'flip-back';
+        if(hEl) front.appendChild(hEl.cloneNode(true));
+        if(imgEl) front.appendChild(imgEl.cloneNode(true));
+        if(hEl) hEl.remove(); if(imgEl) imgEl.remove();
+        const bTitle = document.createElement('h4'); bTitle.textContent = titleText;
+        const bPara = document.createElement('p'); bPara.innerHTML = descText;
+        back.appendChild(bTitle); back.appendChild(bPara);
+        inner.appendChild(front); inner.appendChild(back);
+        card.insertBefore(inner, card.firstChild);
+        // mark card as flippable
+        card.classList.add('flippable');
+        // only click on image toggles flip
+        const frontImg = front.querySelector('img');
+        if(frontImg){ frontImg.style.cursor='pointer'; frontImg.addEventListener('click', (e)=>{ e.stopPropagation(); card.classList.toggle('flipped'); }); }
+        back.style.cursor = 'pointer';
+        back.addEventListener('click', (e)=>{ e.stopPropagation(); card.classList.remove('flipped'); });
+      });
+    })();
+  </script>
+</body>
+</html>
